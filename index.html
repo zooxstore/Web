@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Pelajar Serbaguna</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOADING -->
+  <div id="loadingScreen">
+    <div class="loader-box">
+      <h1 id="splitText" class="split-title">SELAMAT DATANG PELAJAR</h1>
+      <p class="loading-sub">Menyiapkan alat serbaguna untukmu...</p>
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+
+    <header class="top-header">
+      <div class="logo">🎒</div>
+      <div>
+        <h2>Web Pelajar</h2>
+        <small>SMP • SMA • SMK • MAN</small>
+      </div>
+    </header>
+
+    <main id="halaman-container">
+
+      <!-- HOME -->
+      <section id="home" class="halaman aktif">
+        <div class="home-hero">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Pelajar" class="home-img">
+          <h1>Solusi Serbaguna Pelajar 🎓</h1>
+          <p>Atur foto ijazah, catat pelajaran, kelola tugas, hitung nilai, dan lainnya — semua ada di sini.</p>
+        </div>
+        <div class="fitur-grid">
+          <div class="fitur-box biru" data-target="foto">
+            <span class="ikon">🖼️</span>
+            <h4>Foto & Background</h4>
+            <p>Ganti latar, resize, kompres, PDF.</p>
+          </div>
+          <div class="fitur-box hijau" data-target="belajar">
+            <span class="ikon">📚</span>
+            <h4>Ruang Belajar</h4>
+            <p>Catatan, todo, nilai, timer.</p>
+          </div>
+          <div class="fitur-box ungu" data-target="alat">
+            <span class="ikon">🧮</span>
+            <h4>Alat Bantu</h4>
+            <p>Konverter satuan.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOTO -->
+      <section id="foto" class="halaman">
+        <h2 class="judul-halaman">🖼️ Studio Foto</h2>
+        <div class="fitur-grid">
+          <div class="fitur-box merah" data-target="bg">
+            <span class="ikon">🔴</span>
+            <h4>Ganti Background</h4>
+            <p>Merah / Biru / Putih</p>
+          </div>
+          <div class="fitur-box biru" data-target="resize">
+            <span class="ikon">📐</span>
+            <h4>Resize & Kompres</h4>
+            <p>3x4, 4x6, 2x3</p>
+          </div>
+          <div class="fitur-box hijau" data-target="gabung">
+            <span class="ikon">🧩</span>
+            <h4>Gabung Foto</h4>
+            <p>1 lembar grid</p>
+          </div>
+          <div class="fitur-box ungu" data-target="pdf">
+            <span class="ikon">📄</span>
+            <h4>Foto ke PDF</h4>
+            <p>Gabung jadi PDF</p>
+          </div>
+        </div>
+
+        <!-- MODAL BG -->
+        <div class="modal" id="modal-bg">
+          <div class="modal-content">
+            <button class="close-modal">✕</button>
+            <h3>Ganti Background</h3>
+            <input type="file" id="fotoBgInput" accept="image/*">
+
+            <div class="warna">
+              <button class="warna-btn aktif" data-warna="#d32f2f" style="background:#d32f2f" title="Merah"></button>
+              <button class="warna-btn" data-warna="#1565c0" style="background:#1565c0" title="Biru"></button>
+              <button class="warna-btn" data-warna="#ffffff" style="background:#ffffff" title="Putih"></button>
+            </div>
+            <p class="label-warna">Pilih warna latar</p>
+
+            <div class="mode">
+              <label><input type="radio" name="modeBg" value="cepat" checked> Mode Cepat (latar polos)</label>
+              <label><input type="radio" name="modeBg" value="ai"> Mode AI (lebih pintar)</label>
+            </div>
+
+            <button id="btnBg" class="btn-merah" disabled>Proses</button>
+            <p id="statusBg" class="status">Pilih foto dulu...</p>
+            <canvas id="canvasBg" class="hasil"></canvas>
+            <a id="downloadBg" class="btn-hijau" download="foto-bg.png">⬇️ Download</a>
+          </div>
+        </div>
+
+        <!-- MODAL RESIZE -->
+        <div class="modal" id="modal-resize">
+          <div class="modal-content">
+            <button class="close-modal">✕</button>
+            <h3>Resize & Kompres</h3>
+            <input type="file" id="fotoResizeInput" accept="image/*">
+            <div class="row">
+              <select id="ukuranFoto">
+                <option value="3x4">3x4 (354x472)</option>
+                <option value="4x6">4x6 (472x708)</option>
+                <option value="2x3">2x3 (236x354)</option>
+              </select>
+              <select id="targetKB">
+                <option value="200">Target &lt; 200KB</option>
+                <option value="500">Target &lt; 500KB</option>
+              </select>
+            </div>
+            <button id="btnResize" class="btn-biru" disabled>Proses</button>
+            <p id="statusResize" class="status">Pilih foto dulu...</p>
+            <canvas id="canvasResize" class="hasil"></canvas>
+            <a id="downloadResize" class="btn-hijau" download="foto-resize.jpg">⬇️ Download</a>
+          </div>
+        </div>
+
+        <!-- MODAL GABUNG -->
+        <div class="modal" id="modal-gabung">
+          <div class="modal-content">
+            <button class="close-modal">✕</button>
+            <h3>Gabung Foto</h3>
+            <input type="file" id="fotoGabungInput" accept="image/*" multiple>
+            <button id="btnGabung" class="btn-biru" disabled>Gabung</button>
+            <p id="statusGabung" class="status">Pilih beberapa foto (maks 9)...</p>
+            <canvas id="canvasGabung" class="hasil"></canvas>
+            <a id="downloadGabung" class="btn-hijau" download="lembar-foto.jpg">⬇️ Download</a>
+          </div>
+        </div>
+
+        <!-- MODAL PDF -->
+        <div class="modal" id="modal-pdf">
+          <div class="modal-content">
+            <button class="close-modal">✕</button>
+            <h3>Foto ke PDF</h3>
+            <input type="file" id="fotoPdfInput" accept="image/*" multiple>
+            <button id="btnPdf" class="btn-biru" disabled>Buat PDF</button>
+            <p id="statusPdf" class="status">Pilih foto...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BELAJAR -->
+      <section id="belajar" class="halaman">
+        <h2 class="judul-halaman">📚 Ruang Belajar</h2>
+        <div class="fitur-grid">
+          <div class="fitur-box hijau" data-target="catatan">
+            <span class="ikon">📝</span>
+            <h4>Catatan</h4>
+            <p>Simpan materi</p>
+          </div>
+          <div class="fitur-box biru" data-target="todo">
+            <span class="ikon">✅</span>
+            <h4>To-Do</h4>
+            <p>Daftar tugas</p>
+          </div>
+          <div class="fitur-box ungu" data-target="nilai">
+            <span class="ikon">🧮</span>
+            <h4>Kalkulator Nilai</h4>
+            <p>Rata-rata rapor</p>
+          </div>
+          <div class="fitur-box merah" data-target="timer">
+            <span class="ikon">⏱️</span>
+            <h4>Timer</h4>
+            <p>Pomodoro</p>
+          </div>
+        </div>
+
+        <div class="modal" id="modal-catatan">
+          <div class="modal-content">
+            <button class="close-modal">✕</button>
+            <h3>📝 Catatan</h3>
+            <textarea id="catatan" placeholder="Tulis catatan..."></textarea>
+            <button id="btnSimpanCatatan" class="btn-hijau">Simpan</button>
+            <p id="statusCatatan" class="status"></p>
+          </div>
+        </div>
+
+        <div class="modal" id="modal-todo">
+          <div class="modal-content">
+            <button class="close-modal">✕</button>
+            <h3>✅ To-Do</h3>
+            <div class="row">
+              <input type="text" id="todoInput" placeholder="Nama tugas...">
+              <button id="btnTambahTodo" class="btn-biru">Tambah</button>
+            </div>
+            <ul id="todoList" class="todo-list"></ul>
+          </div>
+        </div>
+
+        <div class="modal" id="modal-nilai">
+          <div class="modal-content">
+            <button class="close-modal">✕</button>
+            <h3>🧮 Kalkulator Nilai</h3>
+            <input type="text" id="nilaiInput" placeholder="80, 90, 75">
+            <button id="btnHitungNilai" class="btn-biru">Hitung</button>
+            <p id="hasilNilai" class="status"></p>
+          </div>
+        </div>
+
+        <div class="modal" id="modal-timer">
+          <div class="modal-content">
+            <button class="close-modal">✕</button>
+            <h3>⏱️ Timer Belajar</h3>
+            <p id="timerDisplay" class="timer">25:00</p>
+            <div class="row">
+              <button id="btnStartTimer" class="btn-hijau">Mulai</button>
+              <button id="btnResetTimer" class="btn-merah">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALAT -->
+      <section id="alat" class="halaman">
+        <h2 class="judul-halaman">🧮 Alat Bantu</h2>
+        <div class="fitur-grid">
+          <div class="fitur-box ungu" data-target="konversi">
+            <span class="ikon">🔄</span>
+            <h4>Konverter</h4>
+            <p>Satuan panjang, berat, suhu</p>
+          </div>
+        </div>
+
+        <div class="modal" id="modal-konversi">
+          <div class="modal-content">
+            <button class="close-modal">✕</button>
+            <h3>🔄 Konverter Satuan</h3>
+            <div class="row">
+              <input type="number" id="nilaiKonversi" placeholder="Nilai">
+              <select id="arahKonversi">
+                <option value="1">Meter → Cm</option>
+                <option value="2">Cm → Meter</option>
+                <option value="3">Kg → Gram</option>
+                <option value="4">Gram → Kg</option>
+                <option value="5">Celsius → Fahrenheit</option>
+                <option value="6">Fahrenheit → Celsius</option>
+              </select>
+            </div>
+            <button id="btnKonversi" class="btn-biru">Konversi</button>
+            <p id="hasilKonversi" class="status"></p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn aktif" data-page="home">🏠 Home</button>
+      <button class="nav-btn" data-page="foto">🖼️ Foto</button>
+      <button class="nav-btn" data-page="belajar">📚 Belajar</button>
+      <button class="nav-btn" data-page="alat">🧮 Alat</button>
+    </nav>
+
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
